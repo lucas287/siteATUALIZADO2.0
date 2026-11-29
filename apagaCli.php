@@ -1,19 +1,29 @@
 <?php
 session_start();
 include_once("conexao.php");
-$id = filter_input(INPUT_GET, 'id', FILTER_SANITIZE_NUMBER_INT);
-if(!empty($id)){
-	$result_usuario = "DELETE FROM clientes WHERE id='$id'";
-	$resultado_usuario = mysqli_query($conn, $result_usuario);
-	if(mysqli_affected_rows($conn)){
-		$_SESSION['msg'] = "<p style='color:green;'>Cliente excluído com sucesso</p>";
-		header("Location: apagarCli.php");
-	}else{
-		
-		$_SESSION['msg'] = "<p style='color:red;'>Erro! O Cliente não foi excluído</p>";
-		header("Location: apagarCli.php");
-	}
-}else{	
-	$_SESSION['msg'] = "<p style='color:red;'>Necessário selecionar um cliente</p>";
-	header("Location: apagarCli.php");
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: exibirClientes.php');
+    exit;
 }
+$id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+if (!$id) {
+    $_SESSION['msg'] = 'Selecione um cliente válido para excluir.';
+    header('Location: exibirClientes.php');
+    exit;
+}
+$stmt = $conn->prepare("DELETE FROM clientes WHERE id = ?");
+if (!$stmt) {
+    error_log('Prepare excluir cliente: '.$conn->error);
+    $_SESSION['msg'] = 'Não foi possível preparar a exclusão.';
+    header('Location: exibirClientes.php');
+    exit;
+}
+$stmt->bind_param("i", $id);
+if ($stmt->execute() && $stmt->affected_rows > 0) {
+    $_SESSION['msg'] = 'Cliente excluído com sucesso.';
+} else {
+    $_SESSION['msg'] = 'Cliente não encontrado ou não foi possível excluir.';
+}
+header('Location: exibirClientes.php');
+exit;
+?>

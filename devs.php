@@ -1,3 +1,6 @@
+<?php
+require_once __DIR__ . '/admin_auth.php';
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>

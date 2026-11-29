@@ -101,7 +101,7 @@ h1{font-size:clamp(28px,4vw,40px);margin:7px 0 5px;letter-spacing:-1px}.sub{colo
         </div>
         <div class="actions">
           <a class="action edit" href="editCli.php?id=<?php echo (int)$cliente['id']; ?>">Editar cadastro</a>
-          <a class="action delete" href="apagaCli.php?id=<?php echo (int)$cliente['id']; ?>" onclick="return confirm('Tem certeza que deseja excluir este cliente?')">Excluir</a>
+          <form method="POST" action="apagaCli.php" onsubmit="return confirm('Tem certeza que deseja excluir este cliente? Esta ação não poderá ser desfeita.');" style="display:inline;margin:0"><input type="hidden" name="id" value="<?php echo (int)$cliente['id']; ?>"><button class="action delete" type="submit" style="border:0;cursor:pointer">Excluir</button></form>
         </div>
       </article>
     <?php endforeach; ?>

@@ -17,7 +17,7 @@ require_once __DIR__ . '/admin_auth.php';
       <img src="logom-VMFinal.png" alt="Voinich Motors">
       <span><strong>VOINICH</strong><small>PAINEL ADMINISTRATIVO</small></span>
     </a>
-    <a class="site-link" href="index.php"><i class="fa fa-external-link"></i> Ver site</a>
+    <div class="header-actions"><a class="site-link" href="index.php"><i class="fa fa-external-link"></i> Ver site</a><a class="site-link" href="logout.php"><i class="fa fa-sign-out"></i> Sair</a></div>
   </header>
 
   <main class="dashboard">

@@ -1,67 +1,35 @@
 <?php
-    session_start();
+session_start();
 require_once __DIR__ . '/admin_auth.php';
+require_once __DIR__ . '/conexao.php';
 
-	include_once("conexao.php");
-	
-	//$codigo = filter_input(INPUT_POST,'codigo',FILTER_SANITIZE_NUMBER_INT);
-	$nome = filter_input(INPUT_POST, 'nome');
-	$cpf = filter_input(INPUT_POST, 'cpf');
-	$email = filter_input(INPUT_POST, 'email');
-	$senha = filter_input(INPUT_POST, 'senha');
+$nome = trim((string)($_POST['nome'] ?? ''));
+$cpf = trim((string)($_POST['cpf'] ?? ''));
+$email = trim((string)($_POST['email'] ?? ''));
+$senha = (string)($_POST['senha'] ?? '');
 
-	$erros = [];
-
-if (empty($nome)) {
-    $erros[] = "O nome é obrigatório.";
+$erros = [];
+if ($nome === '') $erros[] = 'O nome é obrigatório.';
+if (!preg_match('/^\d{11}$/', $cpf)) $erros[] = 'CPF inválido. Deve conter 11 dígitos.';
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erros[] = 'Informe um e-mail válido.';
+if (strlen($senha) < 6) $erros[] = 'A senha deve ter pelo menos 6 caracteres.';
+if ($erros) {
+    $_SESSION['msg'] = '<p style="color:red;">' . implode('<br>', $erros) . '</p>';
+    header('Location: logfun.php'); exit;
 }
-
-if (empty($cpf) || !preg_match("/^\d{11}$/", $cpf)) {
-    $erros[] = "CPF inválido. Deve conter 11 dígitos.";
+$senhaHash = password_hash($senha, PASSWORD_DEFAULT);
+$stmt = $conn->prepare('INSERT INTO funcionario (nome, cpf, email, senha) VALUES (?, ?, ?, ?)');
+if (!$stmt) {
+    error_log('Erro ao preparar cadastro de funcionário: ' . $conn->error);
+    $_SESSION['msg'] = '<p style="color:red;">Não foi possível cadastrar o funcionário.</p>';
+    header('Location: logfun.php'); exit;
 }
-
-if (empty($email)) {
-    $erros[] = "O e-mail é obrigatório e deve ser válido.";
-}
-
-if (empty($senha) || strlen($senha) < 6) {
-    $erros[] = "A senha deve ter pelo menos 6 caracteres.";
-}
-
-if (empty($erros)) {
-    // Inserir no banco de dados
-    $result_usuario = "INSERT INTO funcionario(nome, cpf, email, senha) VALUES ('$nome', '$cpf', '$email', '$senha')";
-    
-    $resultado_usuario = mysqli_query($conn, $result_usuario);
-    
-    if(mysqli_insert_id($conn)) {
-        $_SESSION['msg'] = "<p style='color:green;'>Usuário cadastrado com sucesso</p>";
-        header("Location: logfun.php");
-        exit();
-    } else {
-        $_SESSION['msg'] = "<p style='color:red;'>Usuário não foi cadastrado com sucesso</p>";
-        header("Location: logfun.php");
-        exit();
-    }
+$stmt->bind_param('ssss', $nome, $cpf, $email, $senhaHash);
+if ($stmt->execute()) {
+    $_SESSION['msg'] = '<p style="color:green;">Funcionário cadastrado com sucesso.</p>';
 } else {
-    $_SESSION['msg'] = "<p style='color:red;'>" . implode("<br>", $erros) . "</p>";
-    header("Location: logfun.php");
-    exit();
+    error_log('Erro no cadastro de funcionário: ' . $stmt->error);
+    $_SESSION['msg'] = '<p style="color:red;">Não foi possível cadastrar. Verifique se os dados já estão em uso.</p>';
 }
-	
-	$result_usuario = "INSERT INTO funcionario(nome, cpf, email, senha) VALUES ('$nome', '$cpf', '$email', '$senha')";
-
-	$resultado_usuario = mysqli_query($conn, $result_usuario);
-
-	
-	
-if(mysqli_insert_id($conn))
-{
-	$_SESSION['msg'] = "<p style='color:green;'>Usuário cadastrado com sucesso</p>";
-	header("Location: logfun.php");
-}
-else
-{
-	$_SESSION['msg'] = "<p style='color:red;'>Usuário não foi cadastrado com sucesso</p>";
-	header("Location: logfun.php");
-}
+$stmt->close();
+header('Location: logfun.php'); exit;

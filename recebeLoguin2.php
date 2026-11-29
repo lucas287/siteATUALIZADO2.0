@@ -1,33 +1,28 @@
 <?php
-    session_start();
-	include_once("conexao.php");
-	
-	
-	$email = filter_input(INPUT_POST, 'email');
-	$senha = filter_input(INPUT_POST, 'senha');
-	
-	$cliente = $conn->prepare("SELECT senha FROM clientes WHERE email = ? LIMIT 1");
-$cliente->bind_param("s", $email);
-$cliente->execute();
-$cliente->store_result();
-
-if ($cliente->num_rows > 0) {
-    $cliente->bind_result($senha_hash);
-    $cliente->fetch();
-
-    // Verificar a senha
-    if ($senha == $senha_hash) {
-        header("Location: index.php");
-    } else {
-    	$_SESSION['msg'] = "<p style='color:red;'>Senha incorreta</p>";
-        header("Location: login_tela2.php");
+session_start();
+require_once __DIR__ . '/conexao.php';
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: login_tela2.php'); exit; }
+$email = trim((string)($_POST['email'] ?? ''));
+$senha = (string)($_POST['senha'] ?? '');
+$stmt = $conn->prepare('SELECT id, senha FROM clientes WHERE email = ? LIMIT 1');
+if (!$stmt) { error_log($conn->error); $_SESSION['msg'] = '<p style="color:red;">Não foi possível entrar agora.</p>'; header('Location: login_tela2.php'); exit; }
+$stmt->bind_param('s', $email);
+$stmt->execute();
+$result = $stmt->get_result();
+$cliente = $result ? $result->fetch_assoc() : null;
+$stmt->close();
+$correta = false;
+if ($cliente && $senha !== '') {
+    $armazenada = (string)$cliente['senha'];
+    if (password_verify($senha, $armazenada)) $correta = true;
+    elseif (hash_equals($armazenada, $senha)) {
+        $novoHash = password_hash($senha, PASSWORD_DEFAULT);
+        $update = $conn->prepare('UPDATE clientes SET senha = ? WHERE id = ?');
+        if ($update) { $id = (int)$cliente['id']; $update->bind_param('si', $novoHash, $id); $update->execute(); $update->close(); }
+        $correta = true;
     }
-} else {
-	$_SESSION['msg'] = "<p style='color:red;'>Email não cadastrado</p>";
-    header("Location: login_tela2.php");
 }
-
-$cliente
-->close();
-$conn->close();
-?>
+if (!$cliente || !$correta) { $_SESSION['msg'] = '<p style="color:red;">E-mail ou senha incorretos.</p>'; header('Location: login_tela2.php'); exit; }
+session_regenerate_id(true);
+$_SESSION['cliente_id'] = (int)$cliente['id'];
+header('Location: index.php'); exit;

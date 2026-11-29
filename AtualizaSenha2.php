@@ -165,7 +165,7 @@
 	<input type="hidden" name="id" value="<?php echo $row_usuario['id']; ?>">
 
 	<label>Senha:</label>
-	<input type="password" name="senha" value="<?php echo $row_usuario['senha']; ?>">
+	<input type="password" name="senha" placeholder="Digite a nova senha">
 
 	<label>Senha:</label>
 	<input type="password" name="rsenha">

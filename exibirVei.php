@@ -67,6 +67,12 @@ function h($valor) {
     .detail strong{display:block;margin-top:4px;color:#ddd;font-size:12px;overflow-wrap:anywhere}
     .download{display:inline-flex;align-items:center;gap:7px;margin-top:16px;color:#ff777c;font-size:12px;text-decoration:none}
     .download:hover{color:#fff}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px;padding-top:14px;border-top:1px solid #303030}
+    .action-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;border:1px solid #555;border-radius:8px;background:#202020;color:#fff;text-decoration:none;font-size:12px;font-weight:700;cursor:pointer}
+    .action-btn.edit{border-color:#7d252b;color:#ff9a9e}
+    .action-btn.delete{border-color:#85232a;background:#3a1115;color:#fff}
+    .action-btn:hover{filter:brightness(1.2)}
+    .delete-form{display:inline-flex;margin:0}
     .empty{grid-column:1/-1;padding:42px 20px;border:1px dashed #444;border-radius:12px;text-align:center;color:#aaa}
     .empty i{display:block;margin-bottom:12px;color:#e33;font-size:30px}
     .notice{margin-top:24px;padding:14px 16px;border:1px solid #292929;border-radius:9px;background:#121212;color:#999;font-size:12px;line-height:1.6}
@@ -123,6 +129,13 @@ function h($valor) {
           <?php if(!empty($foto) && file_exists("imagens/$id/$foto")): ?>
             <a class="download" href="<?php echo h($caminhoFoto); ?>" download><i class="fa fa-download"></i> Baixar foto</a>
           <?php endif; ?>
+          <div class="actions">
+            <a class="action-btn edit" href="AtualizaVei.php?id=<?php echo (int)$id; ?>"><i class="fa fa-pencil"></i> Editar</a>
+            <form class="delete-form" method="POST" action="delVei.php" onsubmit="return confirm('Tem certeza que deseja excluir este veículo? Esta ação não pode ser desfeita.');">
+              <input type="hidden" name="id" value="<?php echo (int)$id; ?>">
+              <button class="action-btn delete" type="submit"><i class="fa fa-trash"></i> Excluir</button>
+            </form>
+          </div>
         </div>
       </article>
     <?php endforeach; ?>

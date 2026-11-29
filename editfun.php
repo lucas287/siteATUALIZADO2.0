@@ -1,5 +1,7 @@
 <?php
 session_start();
+require_once __DIR__ . '/admin_auth.php';
+
 include_once("conexao.php");
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if (!$id) { $_SESSION['msg'] = 'Funcionário inválido.'; header('Location: exibirFuncionario.php'); exit; }

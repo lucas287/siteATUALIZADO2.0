@@ -278,3 +278,171 @@ body, html {
     height: 100%;
     display: block;
 }
+
+
+/* ===== VOINICH MOTORS | acabamento visual da página inicial ===== */
+:root {
+  --vm-red: #ed3338;
+  --vm-red-dark: #b91f27;
+  --vm-black: #090909;
+  --vm-panel: #151515;
+  --vm-text: #f5f5f5;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--vm-black);
+  color: var(--vm-text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+#main-content { margin-top: 0 !important; }
+header {
+  position: relative;
+  z-index: 1001;
+  padding: 12px clamp(14px, 4vw, 48px);
+  background: rgba(5,5,5,.96);
+  border-bottom: 1px solid rgba(237,51,56,.45);
+  box-shadow: 0 8px 30px rgba(0,0,0,.35);
+}
+#header { width: 100%; gap: 16px; }
+#logo { height: 48px; width: auto; object-fit: contain; }
+#menu-btn {
+  color: #fff;
+  border: 1px solid rgba(237,51,56,.65);
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  transition: background .2s ease, transform .2s ease;
+}
+#menu-btn:hover { background: var(--vm-red); transform: translateY(-1px); }
+.pro {
+  height: min(78vh, 780px);
+  min-height: 430px;
+  background: #050505;
+  isolation: isolate;
+}
+.video-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  background: #050505;
+}
+.video-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+  opacity: .72;
+}
+.pro .overlay {
+  z-index: 2;
+  padding: 24px;
+  background: linear-gradient(90deg, rgba(0,0,0,.76), rgba(0,0,0,.18) 75%), linear-gradient(0deg, rgba(0,0,0,.4), transparent 55%);
+}
+.cardtrans {
+  max-width: 900px;
+  padding: clamp(18px, 4vw, 38px);
+  border-left: 4px solid var(--vm-red);
+  border-radius: 0 14px 14px 0;
+  background: rgba(8,8,8,.62);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 18px 55px rgba(0,0,0,.3);
+}
+.loader {
+  height: auto;
+  min-height: 56px;
+  padding: 0;
+  color: #fff;
+  font-size: clamp(27px, 5vw, 58px);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.word { color: #fff; }
+.words::after {
+  background: linear-gradient(rgba(8,8,8,.62) 5%, transparent 28%, transparent 72%, rgba(8,8,8,.62) 95%);
+}
+.vehicle-list {
+  position: relative;
+  padding: clamp(38px, 6vw, 76px) clamp(16px, 5vw, 64px);
+  gap: 24px;
+  justify-content: center;
+  background: radial-gradient(ellipse at top, #202020 0%, #101010 48%, #080808 100%);
+}
+.vehicle-list::before {
+  content: "EXPLORE NOSSO ESTOQUE";
+  display: block;
+  flex: 0 0 100%;
+  margin: 0 0 8px;
+  color: #fff;
+  text-align: center;
+  font-size: clamp(20px, 3vw, 30px);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.vehicle {
+  box-sizing: border-box;
+  width: min(100%, 330px);
+  margin: 0;
+  padding: 14px 14px 20px;
+  overflow: hidden;
+  border: 1px solid #333;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #1d1d1d, #101010);
+  box-shadow: 0 12px 32px rgba(0,0,0,.38);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.vehicle:hover {
+  transform: translateY(-7px);
+  border-color: var(--vm-red);
+  box-shadow: 0 18px 38px rgba(237,51,56,.14);
+}
+.vehicle a { display: block; overflow: hidden; border-radius: 9px; }
+.vehicle img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 210px;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+.vehicle:hover img { transform: scale(1.045); }
+.vehicle h3 {
+  margin: 18px 0 0;
+  color: #fff;
+  font-size: 19px;
+  letter-spacing: 1.5px;
+}
+.footer-container {
+  gap: 14px;
+  padding: 22px clamp(16px, 5vw, 60px);
+  background: #050505;
+  border-top: 1px solid rgba(237,51,56,.5);
+}
+.footer-container p { color: #aaa; line-height: 1.6; }
+.footer-logo img { width: 38px; height: 38px; object-fit: contain; }
+.sidebar, .submenu2-carros, .submenu3-carros {
+  background: #090909;
+  border-right: 1px solid rgba(237,51,56,.5);
+}
+.sidebar a, .submenu2-carros a { color: #f5f5f5; text-decoration: none; }
+.sidebar a:hover, .submenu2-carros a:hover { color: var(--vm-red); }
+@media (max-width: 768px) {
+  header { padding: 10px 14px; }
+  #logo { height: 40px; }
+  #menu-btn { font-size: 13px; padding: 10px 12px; }
+  .pro { height: 62vh; min-height: 360px; }
+  .pro .overlay { padding: 16px; }
+  .cardtrans { width: min(100%, 560px); box-sizing: border-box; }
+  .loader { font-size: clamp(22px, 6vw, 36px); }
+  .vehicle-list { padding: 38px 16px; }
+  .vehicle { width: min(100%, 420px); }
+  .vehicle img { height: 220px; }
+  .footer-container { justify-content: center; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .vehicle, .vehicle img, #menu-btn { transition: none; }
+}

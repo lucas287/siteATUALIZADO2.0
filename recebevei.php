@@ -1,5 +1,7 @@
 <?php
     session_start();
+require_once __DIR__ . '/admin_auth.php';
+
 	include_once("conexao.php");
 	
 	//$codigo = filter_input(INPUT_POST,'codigo',FILTER_SANITIZE_NUMBER_INT);

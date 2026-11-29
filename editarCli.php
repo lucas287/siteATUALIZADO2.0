@@ -1,59 +1,42 @@
 <?php
 session_start();
 include_once("conexao.php");
-error_reporting(E_ALL & ~E_DEPRECATED);
-$id = filter_input(INPUT_POST, 'id', FILTER_SANITIZE_NUMBER_INT);
-$nome = filter_input(INPUT_POST, 'nome', FILTER_SANITIZE_STRING);
-$cpf = filter_input(INPUT_POST, 'cpf', FILTER_SANITIZE_STRING);
-$cnh = filter_input(INPUT_POST, 'cnh', FILTER_SANITIZE_STRING);
-$rg = filter_input(INPUT_POST, 'rg', FILTER_SANITIZE_STRING);
-$telefone = filter_input(INPUT_POST, 'telefone', FILTER_SANITIZE_STRING);
-$endereco = filter_input(INPUT_POST, 'endereco', FILTER_SANITIZE_STRING);
-$estado = filter_input(INPUT_POST, 'estado', FILTER_SANITIZE_STRING);
-$email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
-$genero = filter_input(INPUT_POST, 'genero', FILTER_SANITIZE_STRING);
-$senha = filter_input(INPUT_POST, 'senha', FILTER_SANITIZE_STRING);
-
-	$erros = [];
-
-if (empty($nome)) {
-    $erros[] = "O nome é obrigatório.";
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: exibirClientes.php'); exit; }
+$id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+$nome = trim($_POST['nome'] ?? '');
+$cpf = preg_replace('/\D+/', '', $_POST['cpf'] ?? '');
+$cnh = preg_replace('/\D+/', '', $_POST['cnh'] ?? '');
+$rg = preg_replace('/\D+/', '', $_POST['rg'] ?? '');
+$telefone = trim($_POST['telefone'] ?? '');
+$endereco = trim($_POST['endereco'] ?? '');
+$estado = strtoupper(trim($_POST['estado'] ?? ''));
+$email = trim($_POST['email'] ?? '');
+$genero = trim($_POST['genero'] ?? '');
+$erros = [];
+if (!$id) $erros[] = 'Identificação do cliente inválida.';
+if ($nome === '') $erros[] = 'O nome é obrigatório.';
+if (!preg_match('/^\d{11}$/', $cpf)) $erros[] = 'CPF deve conter 11 números.';
+if (!preg_match('/^\d{9}$/', $cnh)) $erros[] = 'CNH deve conter 9 números.';
+if (!preg_match('/^\d{9}$/', $rg)) $erros[] = 'RG deve conter 9 números.';
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erros[] = 'Informe um e-mail válido.';
+if (!in_array($genero, ['masculino','feminino','outro'], true)) $erros[] = 'Selecione um gênero válido.';
+$estados = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
+if ($estado !== '' && !in_array($estado, $estados, true)) $erros[] = 'Estado inválido.';
+if ($erros) {
+    $_SESSION['msg'] = implode(' ', $erros);
+    header('Location: editCli.php?id=' . (int)$id);
+    exit;
 }
-
-if (empty($cpf) || !preg_match("/^\d{11}$/", $cpf)) {
-    $erros[] = "CPF inválido. Deve conter 11 dígitos.";
+$stmt = $conn->prepare("UPDATE clientes SET nome=?, cpf=?, cnh=?, rg=?, telefone=?, endereco=?, estado=?, email=?, genero=? WHERE id=?");
+if (!$stmt) { error_log('Prepare editar cliente: '.$conn->error); $_SESSION['msg']='Não foi possível preparar a atualização.'; header('Location: editCli.php?id='.(int)$id); exit; }
+$stmt->bind_param("sssssssssi", $nome, $cpf, $cnh, $rg, $telefone, $endereco, $estado, $email, $genero, $id);
+if ($stmt->execute()) {
+    $_SESSION['msg'] = 'Cadastro do cliente atualizado com sucesso.';
+    header('Location: exibirClientes.php');
+    exit;
 }
-
-if (empty($rg) || !preg_match("/^\d{9}$/", $rg)) {
-    $erros[] = "RG inválido. Deve conter 9 dígitos.";
-}
-
-if (empty($cnh) || !preg_match("/^\d{9}$/", $cnh)) {
-    $erros[] = "CNH inválida. Deve conter 9 dígitos.";
-}
-
-if (empty($email)) {
-    $erros[] = "O e-mail é obrigatório e deve ser válido.";
-}
-
-if (empty($senha) || strlen($senha) < 6) {
-    $erros[] = "A senha deve ter pelo menos 6 caracteres.";
-}
-if (empty($erros)) 
-{
-	$result_usuario = "UPDATE clientes SET nome='$nome', cpf='$cpf', cnh='$cnh', rg='$rg', telefone='$telefone', endereco='$endereco', estado='$estado', email='$email', genero='$genero', senha='$senha' WHERE id='$id'";
-	$resultado_usuario = mysqli_query($conn, $result_usuario);
-
-	if(mysqli_affected_rows($conn)){
-	$_SESSION['msg'] = "<p style='color:green;'>Usuário editado com sucesso</p>";
-	header("Location: exibirClientes.php");
-	}else{
-	$_SESSION['msg'] = "<p style='color:red;'>Usuário não foi editado com sucesso</p>";
-	header("Location: exibirClientes.php?id=$id");
-	}
-}
-else {
-    $_SESSION['msg'] = "<p style='color:red;'>" . implode("<br>", $erros) . "</p>";
-    header("Location: editCli.php");
-    exit();
-}
+error_log('Erro editar cliente: '.$stmt->error);
+$_SESSION['msg'] = 'Não foi possível atualizar. Verifique se CPF, CNH ou e-mail já estão cadastrados.';
+header('Location: editCli.php?id=' . (int)$id);
+exit;
+?>

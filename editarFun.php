@@ -1,5 +1,7 @@
 <?php
-session_start(); include_once("conexao.php");
+session_start();
+require_once __DIR__ . '/admin_auth.php';
+ include_once("conexao.php");
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: exibirFuncionario.php'); exit; }
 $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
 $nome = trim($_POST['nome'] ?? ''); $cpf = trim($_POST['cpf'] ?? ''); $email = trim($_POST['email'] ?? ''); $senha = $_POST['senha'] ?? '';

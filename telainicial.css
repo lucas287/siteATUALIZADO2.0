@@ -821,3 +821,48 @@ header {
   #sidebar a,
   #sidebar .close-btn { transition: none; }
 }
+
+
+/* Ajuste de proporção e visibilidade do rodapé */
+.footer-inner {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.footer-copyright {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  color: #aaa !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  text-align: center !important;
+  overflow: visible !important;
+}
+.footer-hidden-admin {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  opacity: .62;
+  text-decoration: none !important;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.footer-hidden-admin img {
+  display: block !important;
+  width: 26px !important;
+  height: 26px !important;
+  object-fit: contain !important;
+}
+.footer-hidden-admin:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+@media (max-width: 700px) {
+  .footer-container { padding: 22px 14px !important; }
+  .footer-copyright { font-size: 11px !important; }
+  .footer-hidden-admin { width: 28px !important; height: 28px !important; }
+}

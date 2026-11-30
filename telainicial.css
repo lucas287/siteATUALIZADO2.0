@@ -594,3 +594,99 @@ header {
   #home.pro { height: 68vh !important; min-height: 420px !important; }
   #home .overlay { gap: 16px !important; }
 }
+
+
+/* Rodape premium Voinich Motors - desktop e mobile */
+.footer-container {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 30px clamp(18px, 6vw, 76px);
+  background: linear-gradient(110deg, #050505 0%, #101010 55%, #080808 100%);
+  border-top: 2px solid #ed3338;
+  box-shadow: 0 -12px 35px rgba(0,0,0,.22);
+}
+.footer-inner {
+  width: min(100%, 1280px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+  text-decoration: none;
+}
+.footer-brand img {
+  display: block;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(237,51,56,.18));
+}
+.footer-brand-name {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.footer-brand-name strong { color: #ed3338; }
+.footer-brand-name small {
+  color: #858585;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+.footer-copy {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.footer-copy p {
+  margin: 0;
+  color: #999;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: right;
+}
+.footer-admin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 15px;
+  border: 1px solid rgba(237,51,56,.65);
+  border-radius: 5px;
+  color: #eee;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.footer-admin:hover {
+  color: #fff;
+  background: #ed3338;
+  border-color: #ed3338;
+  transform: translateY(-2px);
+}
+@media (max-width: 700px) {
+  .footer-container { padding: 26px 18px; }
+  .footer-inner, .footer-copy {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+  .footer-inner { gap: 20px; }
+  .footer-copy { gap: 12px; }
+  .footer-copy p { text-align: center; font-size: 11px; }
+  .footer-brand img { width: 50px; height: 50px; }
+  .footer-brand-name { font-size: 17px; }
+}

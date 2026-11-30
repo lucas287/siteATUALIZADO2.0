@@ -260,13 +260,12 @@
         <!-- Rodapé -->
         <footer class="footer-container">
     <div class="footer-inner">
-        <a href="index.php" class="footer-brand" aria-label="Voinich Motors - página inicial">
+        <a href="loginfuncionario.php" class="footer-brand" aria-label="Acesso restrito da equipe">
             <img src="logom-VMFinal.png" alt="Logo Voinich Motors">
             <span class="footer-brand-name">VOINICH <strong>MOTORS</strong><small>PAIXÃO POR GRANDES MÁQUINAS</small></span>
         </a>
         <div class="footer-copy">
             <p>&copy; <?php echo date('Y'); ?> Voinich Motors. Todos os direitos reservados.</p>
-            <a href="loginfuncionario.php" class="footer-admin">ACESSO DA EQUIPE</a>
         </div>
     </div>
 </footer>

@@ -866,3 +866,66 @@ header {
   .footer-copyright { font-size: 11px !important; }
   .footer-hidden-admin { width: 28px !important; height: 28px !important; }
 }
+
+
+/* Correção definitiva do rodapé em telas pequenas */
+.footer-container {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  background: #080808 !important;
+}
+.footer-inner {
+  position: relative !important;
+  display: flex !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  padding: 0 12px 14px !important;
+}
+.footer-copyright {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #bdbdbd !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  text-align: center !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+.footer-hidden-admin {
+  position: absolute !important;
+  right: 4px !important;
+  bottom: 0 !important;
+  display: block !important;
+  width: 8px !important;
+  min-width: 8px !important;
+  max-width: 8px !important;
+  height: 8px !important;
+  min-height: 8px !important;
+  max-height: 8px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: #ed3338 !important;
+  opacity: .18 !important;
+  overflow: hidden !important;
+}
+.footer-hidden-admin img { display: none !important; }
+@media (max-width: 700px) {
+  .footer-container { padding: 20px 10px !important; }
+  .footer-inner { gap: 10px !important; padding: 0 8px 12px !important; }
+  .footer-copyright { font-size: 11px !important; }
+}

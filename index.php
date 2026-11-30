@@ -259,10 +259,16 @@
 
         <!-- Rodapé -->
         <footer class="footer-container">
-    <p>&copy; 2024 Venda de Veículos de Luxo. Todos os direitos reservados.</p>
-    <a href="loginfuncionario.php" class="footer-logo">
-        <img src="logom-VMFinal.png" alt="Logo VM">
-    </a>
+    <div class="footer-inner">
+        <a href="index.php" class="footer-brand" aria-label="Voinich Motors - página inicial">
+            <img src="logom-VMFinal.png" alt="Logo Voinich Motors">
+            <span class="footer-brand-name">VOINICH <strong>MOTORS</strong><small>PAIXÃO POR GRANDES MÁQUINAS</small></span>
+        </a>
+        <div class="footer-copy">
+            <p>&copy; <?php echo date('Y'); ?> Voinich Motors. Todos os direitos reservados.</p>
+            <a href="loginfuncionario.php" class="footer-admin">ACESSO DA EQUIPE</a>
+        </div>
+    </div>
 </footer>
 
     </div>

@@ -229,6 +229,10 @@
             </div>
           </div>
             </div>
+            <div class="hero-actions">
+                <a class="hero-btn hero-btn-primary" href="#vehicles">EXPLORAR ESTOQUE</a>
+                <a class="hero-btn hero-btn-outline" href="paginadoscarros.php">VER CARROS</a>
+            </div>
         </section>
 
         <!-- Lista de Veículos -->

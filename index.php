@@ -233,6 +233,7 @@
                 <a class="hero-btn hero-btn-primary" href="#vehicles">EXPLORAR ESTOQUE</a>
                 <a class="hero-btn hero-btn-outline" href="paginadoscarros.php">VER CARROS</a>
             </div>
+            </div>
         </section>
 
         <!-- Lista de Veículos -->

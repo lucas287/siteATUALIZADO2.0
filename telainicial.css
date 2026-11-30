@@ -141,7 +141,7 @@ nav ul li a:hover {
     max-width: 300px; /* Para limitar o tamanho máximo da imagem */
     height: auto;
 }
-.vehicle h3 {
+#vehicles .vehicle h3 {
     margin: 15px 0 10px; /* Adiciona margem acima e abaixo do título do veículo */
 }
 
@@ -364,14 +364,14 @@ header {
 .words::after {
   background: linear-gradient(rgba(8,8,8,.62) 5%, transparent 28%, transparent 72%, rgba(8,8,8,.62) 95%);
 }
-.vehicle-list {
+#vehicles {
   position: relative;
   padding: clamp(38px, 6vw, 76px) clamp(16px, 5vw, 64px);
   gap: 24px;
   justify-content: center;
   background: radial-gradient(ellipse at top, #202020 0%, #101010 48%, #080808 100%);
 }
-.vehicle-list::before {
+#vehicles::before {
   content: "EXPLORE NOSSO ESTOQUE";
   display: block;
   flex: 0 0 100%;
@@ -382,7 +382,7 @@ header {
   font-weight: 800;
   letter-spacing: 2px;
 }
-.vehicle {
+#vehicles .vehicle {
   box-sizing: border-box;
   width: min(100%, 330px);
   margin: 0;
@@ -394,13 +394,13 @@ header {
   box-shadow: 0 12px 32px rgba(0,0,0,.38);
   transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
-.vehicle:hover {
+#vehicles .vehicle:hover {
   transform: translateY(-7px);
   border-color: var(--vm-red);
   box-shadow: 0 18px 38px rgba(237,51,56,.14);
 }
-.vehicle a { display: block; overflow: hidden; border-radius: 9px; }
-.vehicle img {
+#vehicles .vehicle a { display: block; overflow: hidden; border-radius: 9px; }
+#vehicles .vehicle img {
   display: block;
   width: 100%;
   max-width: none;
@@ -408,7 +408,7 @@ header {
   object-fit: cover;
   transition: transform .35s ease;
 }
-.vehicle:hover img { transform: scale(1.045); }
+#vehicles .vehicle:hover img { transform: scale(1.045); }
 .vehicle h3 {
   margin: 18px 0 0;
   color: #fff;
@@ -437,12 +437,51 @@ header {
   .pro .overlay { padding: 16px; }
   .cardtrans { width: min(100%, 560px); box-sizing: border-box; }
   .loader { font-size: clamp(22px, 6vw, 36px); }
-  .vehicle-list { padding: 38px 16px; }
-  .vehicle { width: min(100%, 420px); }
-  .vehicle img { height: 220px; }
+  #vehicles { padding: 38px 16px; }
+  #vehicles .vehicle { width: min(100%, 420px); }
+  #vehicles .vehicle img { height: 220px; }
   .footer-container { justify-content: center; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .vehicle, .vehicle img, #menu-btn { transition: none; }
+}
+
+
+/* Chamada principal e botões do banner */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 26px;
+}
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--vm-red);
+  border-radius: 7px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.hero-btn-primary {
+  background: var(--vm-red);
+  box-shadow: 0 8px 24px rgba(237,51,56,.22);
+}
+.hero-btn-outline { background: rgba(8,8,8,.42); }
+.hero-btn:hover {
+  transform: translateY(-3px);
+  background: var(--vm-red-dark);
+  box-shadow: 0 10px 26px rgba(237,51,56,.25);
+}
+@media (max-width: 520px) {
+  .hero-actions { gap: 10px; margin-top: 20px; }
+  .hero-btn { min-height: 44px; padding: 0 16px; font-size: 11px; }
 }

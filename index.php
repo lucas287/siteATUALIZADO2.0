@@ -209,6 +209,7 @@
         <section id="home" class="pro">
             <div class="video-container">
                 <iframe src="https://www.youtube.com/embed/bD_nlDO09f4?autoplay=1&mute=1"
+                    title="Voinich Motors - vídeo de apresentação"
                     frameborder="0"
                     allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
                     allowfullscreen>
@@ -216,23 +217,20 @@
             </div>
             <div class="overlay">
                 <div class="cardtrans">
-            <div class="loader">
-              
-              <div class="words">
-                <span class="word"></span>
-                <span class="word"> ENCONTRE </span>
-                <span class="word">𝑪𝑨𝑹𝑹𝑶𝑺</span>
-                <span class="word">𝑴𝑶𝑻𝑶𝑺</span>
-                <span class="word">𝑽𝒐𝒊𝒏𝓲𝑐𝓱𝑴𝒐𝓽𝓸𝓻𝓼</span>
-
-              </div>
-            </div>
-          </div>
-            </div>
-            <div class="hero-actions">
-                <a class="hero-btn hero-btn-primary" href="#vehicles">EXPLORAR ESTOQUE</a>
-                <a class="hero-btn hero-btn-outline" href="paginadoscarros.php">VER CARROS</a>
-            </div>
+                    <div class="loader">
+                        <div class="words">
+                            <span class="word"></span>
+                            <span class="word">ENCONTRE</span>
+                            <span class="word">CARROS</span>
+                            <span class="word">MOTOS</span>
+                            <span class="word">Voinich Motors</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <a class="hero-btn hero-btn-primary" href="#vehicles">EXPLORAR ESTOQUE</a>
+                    <a class="hero-btn hero-btn-outline" href="paginadoscarros.php">VER CARROS</a>
+                </div>
             </div>
         </section>
 

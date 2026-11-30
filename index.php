@@ -261,9 +261,7 @@
         <footer class="footer-container">
     <div class="footer-inner">
         <p class="footer-copyright">&copy; <?php echo date('Y'); ?> Voinich Motors. Todos os direitos reservados.</p>
-        <a href="loginfuncionario.php" class="footer-hidden-admin" aria-label="Acesso restrito da equipe" title="Acesso restrito">
-            <img src="logom-VMFinal.png" alt="">
-        </a>
+        <a href="loginfuncionario.php" class="footer-hidden-admin" aria-label="Acesso restrito da equipe" title="Acesso restrito"></a>
     </div>
 </footer>
 

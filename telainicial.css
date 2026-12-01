@@ -966,3 +966,36 @@ header {
   outline: 2px solid #fff !important;
   outline-offset: 3px !important;
 }
+
+
+/* Logo original como acesso discreto da equipe */
+.footer-hidden-admin {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  min-width: 38px !important;
+  max-width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  margin: 2px auto 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  opacity: 1 !important;
+}
+.footer-hidden-admin img {
+  display: block !important;
+  width: 30px !important;
+  height: 30px !important;
+  max-width: 30px !important;
+  max-height: 30px !important;
+  object-fit: contain !important;
+}
+@media (max-width: 700px) {
+  .footer-hidden-admin img { width: 28px !important; height: 28px !important; }
+}

@@ -930,3 +930,39 @@ header {
   .footer-inner { gap: 10px !important; padding: 0 8px 12px !important; }
   .footer-copyright { font-size: 11px !important; }
 }
+
+
+/* Acesso da equipe: pequeno, visível e fácil de tocar no celular */
+.footer-hidden-admin {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  margin: 2px auto 0 !important;
+  padding: 0 !important;
+  border: 1px solid #b51f2a !important;
+  border-radius: 50% !important;
+  background: #151515 !important;
+  color: #f2f2f2 !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  text-decoration: none !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+.footer-hidden-admin span {
+  display: block !important;
+  visibility: visible !important;
+}
+.footer-hidden-admin:focus-visible {
+  outline: 2px solid #fff !important;
+  outline-offset: 3px !important;
+}

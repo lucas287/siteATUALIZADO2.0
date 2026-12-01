@@ -258,10 +258,12 @@
         </section>
 
         <!-- Rodapé -->
-        <footer class="footer-container">
-    <div class="footer-inner">
-        <p class="footer-copyright">&copy; <?php echo date('Y'); ?> Voinich Motors. Todos os direitos reservados.</p>
-        <a href="loginfuncionario.php" class="footer-hidden-admin" aria-label="Entrar na área da equipe" title="Área da equipe"><img src="logom-VMFinal.png" alt="Voinich Motors"></a>
+        <footer class="footer-container" style="display:block !important; position:relative !important; width:100% !important; max-width:100% !important; box-sizing:border-box !important; overflow:hidden !important; padding:18px 10px 12px !important; background:#080808 !important; border-top:1px solid #b51f2a !important;">
+    <div class="footer-inner" style="display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; gap:10px !important; width:100% !important; max-width:100% !important; box-sizing:border-box !important; background:transparent !important;">
+        <p class="footer-copyright" style="display:block !important; width:100% !important; max-width:100% !important; margin:0 !important; padding:0 4px !important; color:#bdbdbd !important; background:transparent !important; font-size:12px !important; line-height:1.5 !important; text-align:center !important; white-space:normal !important; overflow-wrap:anywhere !important;">&copy; <?php echo date('Y'); ?> Voinich Motors. Todos os direitos reservados.</p>
+        <a href="loginfuncionario.php" class="footer-hidden-admin" aria-label="Entrar na área da equipe" title="Área da equipe" style="display:flex !important; position:static !important; align-items:center !important; justify-content:center !important; width:36px !important; min-width:36px !important; max-width:36px !important; height:36px !important; min-height:36px !important; max-height:36px !important; margin:0 auto !important; padding:0 !important; background:transparent !important; border:0 !important; border-radius:50% !important; overflow:hidden !important;">
+          <img src="logom-VMFinal.png" alt="Voinich Motors" style="display:block !important; width:28px !important; min-width:28px !important; max-width:28px !important; height:28px !important; min-height:28px !important; max-height:28px !important; object-fit:contain !important;">
+        </a>
     </div>
 </footer>
 

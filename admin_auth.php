@@ -33,6 +33,25 @@ if (
 
 $_SESSION['admin_ultimo_acesso'] = $agora;
 
+// Revoga imediatamente sessões de funcionários removidos do banco.
+require_once __DIR__ . '/conexao.php';
+$verifica = $conn->prepare('SELECT id FROM funcionario WHERE id = ? LIMIT 1');
+if (!$verifica) {
+    error_log('Não foi possível validar a conta administrativa: ' . $conn->error);
+    http_response_code(503);
+    exit('Não foi possível validar a sessão. Tente novamente.');
+}
+$verifica->bind_param('i', $idFuncionario);
+$verifica->execute();
+$contaAtiva = $verifica->get_result()->fetch_assoc();
+$verifica->close();
+if (!$contaAtiva) {
+    $_SESSION = [];
+    session_destroy();
+    header('Location: login_tela1.php');
+    exit;
+}
+
 if (empty($_SESSION['admin_csrf_token'])) {
     $_SESSION['admin_csrf_token'] = bin2hex(random_bytes(32));
 }

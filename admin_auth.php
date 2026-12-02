@@ -43,7 +43,8 @@ if (!$verifica) {
 }
 $verifica->bind_param('i', $idFuncionario);
 $verifica->execute();
-$contaAtiva = $verifica->get_result()->fetch_assoc();
+$verifica->store_result();
+$contaAtiva = ($verifica->num_rows > 0);
 $verifica->close();
 if (!$contaAtiva) {
     $_SESSION = [];

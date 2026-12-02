@@ -118,6 +118,7 @@ include_once("conexao.php");
       ?> 
 	<div class="ex1">
 		<form method="POST" action="recebeFun.php" onsubmit="return validarFormulario();">
+<input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['admin_csrf_token'], ENT_QUOTES, 'UTF-8'); ?>">
 	<label>Nome do usuario</label>	
 	<input type="text" class="text" name="nome" placeholder="Nome">
 	<label>CPF</label>

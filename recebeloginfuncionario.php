@@ -1,7 +1,11 @@
 <?php
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
+    session_start();
+}
 require_once __DIR__ . '/conexao.php';
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: login_tela1.php'); exit; }
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: loginfuncionario.php'); exit; }
 $email = trim((string)($_POST['email'] ?? ''));
 $senha = (string)($_POST['senha'] ?? '');
 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $senha === '') {
@@ -22,14 +26,16 @@ if ($funcionario) {
     elseif (hash_equals($armazenada, $senha)) {
         $novoHash = password_hash($senha, PASSWORD_DEFAULT);
         $update = $conn->prepare('UPDATE funcionario SET senha = ? WHERE id = ?');
-        if ($update) { $id = (int)$funcionario['id']; $update->bind_param('si', $novoHash, $id); $update->execute(); $update->close(); }
+        if (!$update) error_log($conn->error);
+        else { $id = (int)$funcionario['id']; $update->bind_param('si', $novoHash, $id); $update->execute(); $update->close(); }
         $correta = true;
     }
 }
 if (!$funcionario || !$correta) { $_SESSION['msg'] = '<p style="color:red;">E-mail ou senha incorretos.</p>'; header('Location: loginfuncionario.php'); exit; }
 session_regenerate_id(true);
+$_SESSION = [];
 $_SESSION['admin_autenticado'] = true;
 $_SESSION['funcionario_id'] = (int)$funcionario['id'];
 $_SESSION['funcionario_email'] = (string)$funcionario['email'];
-unset($_SESSION['msg']);
+$_SESSION['admin_ultimo_acesso'] = time();
 header('Location: devs.php'); exit;

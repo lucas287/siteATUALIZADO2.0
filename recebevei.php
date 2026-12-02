@@ -2,7 +2,7 @@
 session_start();
 require_once __DIR__ . '/admin_auth.php';
 require_once __DIR__ . '/conexao.php';
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: logvei.php'); exit; }
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !admin_csrf_valid()) { header('Location: logvei.php'); exit; }
 $campos = ['nome','preco','placa','km','ano','chassi','cor','tipo','renavam'];
 foreach ($campos as $campo) $$campo = trim((string)($_POST[$campo] ?? ''));
 if (in_array('', [$nome,$preco,$placa,$km,$ano,$chassi,$cor,$tipo,$renavam], true) || !preg_match('/^[A-Za-z0-9]{17}$/', $chassi) || !preg_match('/^\\d{11}$/', $renavam)) {

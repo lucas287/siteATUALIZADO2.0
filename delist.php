@@ -422,7 +422,7 @@ img {
         } else {
             echo "<img src='imagens/icon_user.png' width='150'><br>";
         }
-        echo "<a href='delVei.php?id=$id' style='background-color: #dc3545;'>Deletar</a>";
+        echo "<form method='POST' action='delVei.php' onsubmit='return confirm(\"Excluir este veículo?\")' style='display:inline'><input type='hidden' name='csrf_token' value='" . htmlspecialchars($_SESSION['admin_csrf_token'], ENT_QUOTES, 'UTF-8') . "'><input type='hidden' name='id' value='" . (int)$id . "'><button type='submit' style='background-color:#dc3545;color:white;border:0;padding:8px 12px;border-radius:5px;cursor:pointer'>Deletar</button></form>";
         echo "</div>";
     }
     ?>

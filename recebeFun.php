@@ -3,6 +3,7 @@ session_start();
 require_once __DIR__ . '/admin_auth.php';
 require_once __DIR__ . '/conexao.php';
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !admin_csrf_valid()) { http_response_code(403); exit('Solicitação inválida.'); }
 $nome = trim((string)($_POST['nome'] ?? ''));
 $cpf = trim((string)($_POST['cpf'] ?? ''));
 $email = trim((string)($_POST['email'] ?? ''));

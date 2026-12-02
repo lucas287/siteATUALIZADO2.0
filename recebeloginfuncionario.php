@@ -6,6 +6,17 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 require_once __DIR__ . '/conexao.php';
+
+// Garante espaço para hashes modernos antes de migrar senhas antigas.
+$senhaPodeSerAtualizada = true;
+$colunaSenha = $conn->query("SELECT CHARACTER_MAXIMUM_LENGTH FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'funcionario' AND COLUMN_NAME = 'senha'");
+if ($colunaSenha && ($infoSenha = $colunaSenha->fetch_assoc()) && (int)$infoSenha['CHARACTER_MAXIMUM_LENGTH'] < 255) {
+    if (!$conn->query('ALTER TABLE funcionario MODIFY senha VARCHAR(255) NOT NULL')) {
+        error_log('Não foi possível ampliar funcionario.senha: ' . $conn->error);
+        $senhaPodeSerAtualizada = false;
+    }
+}
+if ($colunaSenha) { $colunaSenha->free(); }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: loginfuncionario.php'); exit; }
 $email = trim((string)($_POST['email'] ?? ''));
 $senha = (string)($_POST['senha'] ?? '');
@@ -25,10 +36,12 @@ if ($funcionario) {
     $armazenada = (string)$funcionario['senha'];
     if (password_verify($senha, $armazenada)) $correta = true;
     elseif (hash_equals($armazenada, $senha)) {
-        $novoHash = password_hash($senha, PASSWORD_DEFAULT);
-        $update = $conn->prepare('UPDATE funcionario SET senha = ? WHERE id = ?');
-        if (!$update) error_log($conn->error);
-        else { $id = (int)$funcionario['id']; $update->bind_param('si', $novoHash, $id); $update->execute(); $update->close(); }
+        if ($senhaPodeSerAtualizada) {
+            $novoHash = password_hash($senha, PASSWORD_DEFAULT);
+            $update = $conn->prepare('UPDATE funcionario SET senha = ? WHERE id = ?');
+            if (!$update) error_log($conn->error);
+            else { $id = (int)$funcionario['id']; $update->bind_param('si', $novoHash, $id); $update->execute(); $update->close(); }
+        }
         $correta = true;
     }
 }

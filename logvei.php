@@ -67,6 +67,7 @@ $dados = filter_input_array(INPUT_POST, FILTER_DEFAULT);
     ?>
     <section class="form-card">
       <form name="cad_veiculo" method="POST" action="" enctype="multipart/form-data" onsubmit="return validarFormulario();">
+        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['admin_csrf_token'], ENT_QUOTES, 'UTF-8'); ?>">
         <div class="fields">
           <div class="field"><label for="nome">Nome do veículo</label><input id="nome" type="text" name="nome" placeholder="Ex.: BMW 320i Sport" required></div>
           <div class="field"><label for="preco">Preço</label><input id="preco" type="text" name="preco" placeholder="Ex.: 145000" required></div>
@@ -88,6 +89,7 @@ $dados = filter_input_array(INPUT_POST, FILTER_DEFAULT);
 </html>
 <?php
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!admin_csrf_valid()) { http_response_code(403); exit('Solicitação inválida. Atualize a página e tente novamente.'); }
     $campos = ['nome','preco','placa','km','ano','chassi','cor','tipo','renavam'];
     $valores = [];
     foreach ($campos as $campo) $valores[$campo] = trim((string)($_POST[$campo] ?? ''));

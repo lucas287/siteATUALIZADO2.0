@@ -32,3 +32,14 @@ if (
 }
 
 $_SESSION['admin_ultimo_acesso'] = $agora;
+
+if (empty($_SESSION['admin_csrf_token'])) {
+    $_SESSION['admin_csrf_token'] = bin2hex(random_bytes(32));
+}
+if (!function_exists('admin_csrf_valid')) {
+    function admin_csrf_valid(): bool {
+        $sent = (string)($_POST['csrf_token'] ?? '');
+        $saved = (string)($_SESSION['admin_csrf_token'] ?? '');
+        return $sent !== '' && $saved !== '' && hash_equals($saved, $sent);
+    }
+}

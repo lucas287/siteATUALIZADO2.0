@@ -87,41 +87,52 @@ $dados = filter_input_array(INPUT_POST, FILTER_DEFAULT);
 </body>
 </html>
 <?php
-if (!empty($dados['Cadastrar'])) {
-    $arquivo = $_FILES['foto'];
-    $query_veiculo = "INSERT INTO veiculo (placa, km, ano, chassi, cor, tipo, renavam, nome, preco, foto)
-                      VALUES (:placa, :km, :ano, :chassi, :cor, :tipo, :renavam, :nome, :preco, :foto)";
-    $cad_veiculo = $conn2->prepare($query_veiculo);
-    $cad_veiculo->bindParam(':placa', $dados['placa'], PDO::PARAM_STR);
-    $cad_veiculo->bindParam(':km', $dados['km'], PDO::PARAM_STR);
-    $cad_veiculo->bindParam(':ano', $dados['ano'], PDO::PARAM_STR);
-    $cad_veiculo->bindParam(':chassi', $dados['chassi'], PDO::PARAM_STR);
-    $cad_veiculo->bindParam(':cor', $dados['cor'], PDO::PARAM_STR);
-    $cad_veiculo->bindParam(':tipo', $dados['tipo'], PDO::PARAM_STR);
-    $cad_veiculo->bindParam(':renavam', $dados['renavam'], PDO::PARAM_STR);
-    $cad_veiculo->bindParam(':nome', $dados['nome'], PDO::PARAM_STR);
-    $cad_veiculo->bindParam(':preco', $dados['preco'], PDO::PARAM_STR);
-    $cad_veiculo->bindParam(':foto', $arquivo['name'], PDO::PARAM_STR);
-    $cad_veiculo->execute();
-    if ($cad_veiculo->rowCount()) {
-        if (!empty($arquivo['name'])) {
-            $ultimo_id = $conn2->lastInsertId();
-            $diretorio = "imagens/$ultimo_id/";
-            if (!is_dir($diretorio)) { mkdir($diretorio, 0755, true); }
-            $nome_arquivo = $arquivo['name'];
-            move_uploaded_file($arquivo['tmp_name'], $diretorio . $nome_arquivo);
-            $_SESSION['msg'] = "Veículo e foto cadastrados com sucesso!";
-            $_SESSION['msg_type'] = "success";
-            header("Location: logvei.php");
-            exit;
-        } else {
-            $_SESSION['msg'] = "Veículo cadastrado com sucesso!";
-            $_SESSION['msg_type'] = "success";
-            header("Location: logvei.php");
-            exit;
-        }
-    } else {
-        echo "<p style='color:#f44;text-align:center'>Erro: veículo não cadastrado.</p>";
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $campos = ['nome','preco','placa','km','ano','chassi','cor','tipo','renavam'];
+    $valores = [];
+    foreach ($campos as $campo) $valores[$campo] = trim((string)($_POST[$campo] ?? ''));
+    $arquivo = $_FILES['foto'] ?? null;
+    $erros = [];
+    foreach ($valores as $valor) if ($valor === '') { $erros[] = 'Preencha todos os campos do veículo.'; break; }
+    if (!preg_match('/^[A-Za-z0-9]{17}$/', $valores['chassi'])) $erros[] = 'Chassi inválido.';
+    if (!preg_match('/^\\d{11}$/', $valores['renavam'])) $erros[] = 'Renavam inválido.';
+    if (!$arquivo || ($arquivo['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) $erros[] = 'Selecione uma imagem válida.';
+    if ($arquivo && ($arquivo['size'] ?? 0) > 5 * 1024 * 1024) $erros[] = 'A imagem deve ter no máximo 5 MB.';
+
+    $extensoes = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+    $mime = '';
+    if (!$erros && $arquivo) {
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $mime = $finfo->file($arquivo['tmp_name']);
+        if (!isset($extensoes[$mime]) || @getimagesize($arquivo['tmp_name']) === false) $erros[] = 'Formato de imagem não permitido. Use JPG, PNG ou WEBP.';
     }
+    if ($erros) {
+        $_SESSION['msg'] = implode(' ', $erros);
+        header('Location: logvei.php'); exit;
+    }
+
+    $idNovo = null;
+    $nomeSeguro = bin2hex(random_bytes(16)) . '.' . $extensoes[$mime];
+    $diretorio = __DIR__ . '/imagens/';
+    try {
+        $conn2->beginTransaction();
+        $stmt = $conn2->prepare('INSERT INTO veiculo (placa, km, ano, chassi, cor, tipo, renavam, nome, preco, foto) VALUES (:placa,:km,:ano,:chassi,:cor,:tipo,:renavam,:nome,:preco,:foto)');
+        foreach ($valores as $campo => $valor) $stmt->bindValue(':' . $campo, $valor, PDO::PARAM_STR);
+        $stmt->bindValue(':foto', $nomeSeguro, PDO::PARAM_STR);
+        $stmt->execute();
+        $idNovo = (int)$conn2->lastInsertId();
+        $pastaVeiculo = $diretorio . $idNovo;
+        if (!is_dir($pastaVeiculo) && !mkdir($pastaVeiculo, 0755, true)) throw new RuntimeException('Não foi possível criar a pasta da imagem.');
+        if (!move_uploaded_file($arquivo['tmp_name'], $pastaVeiculo . '/' . $nomeSeguro)) throw new RuntimeException('Não foi possível salvar a imagem.');
+        $conn2->commit();
+        $_SESSION['msg'] = 'Veículo cadastrado com sucesso!';
+        $_SESSION['msg_type'] = 'success';
+    } catch (Throwable $e) {
+        if ($conn2->inTransaction()) $conn2->rollBack();
+        if ($idNovo && isset($pastaVeiculo) && is_file($pastaVeiculo . '/' . $nomeSeguro)) @unlink($pastaVeiculo . '/' . $nomeSeguro);
+        error_log('Erro no cadastro do veículo: ' . $e->getMessage());
+        $_SESSION['msg'] = 'Não foi possível cadastrar o veículo. Verifique os dados e a imagem.';
+    }
+    header('Location: logvei.php'); exit;
 }
 ?>

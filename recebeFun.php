@@ -8,12 +8,14 @@ $nome = trim((string)($_POST['nome'] ?? ''));
 $cpf = trim((string)($_POST['cpf'] ?? ''));
 $email = trim((string)($_POST['email'] ?? ''));
 $senha = (string)($_POST['senha'] ?? '');
+$repetirSenha = (string)($_POST['repetirSenha'] ?? '');
 
 $erros = [];
 if ($nome === '') $erros[] = 'O nome é obrigatório.';
 if (!preg_match('/^\d{11}$/', $cpf)) $erros[] = 'CPF inválido. Deve conter 11 dígitos.';
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erros[] = 'Informe um e-mail válido.';
-if (strlen($senha) < 6) $erros[] = 'A senha deve ter pelo menos 6 caracteres.';
+if (strlen($senha) < 8) $erros[] = 'A senha deve ter pelo menos 8 caracteres.';
+if ($senha !== $repetirSenha) $erros[] = 'As senhas não coincidem.';
 if ($erros) {
     $_SESSION['msg'] = '<p style="color:red;">' . implode('<br>', $erros) . '</p>';
     header('Location: logfun.php'); exit;

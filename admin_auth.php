@@ -1,10 +1,34 @@
 <?php
-// Protege todas as rotas administrativas. Inclua este arquivo antes de qualquer saída HTML.
+// Inclua este arquivo antes de qualquer saída HTML em todas as rotas administrativas.
 if (session_status() !== PHP_SESSION_ACTIVE) {
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
     session_start();
 }
-if (empty($_SESSION['admin_autenticado']) || empty($_SESSION['funcionario_id'])) {
-    $_SESSION['msg'] = 'Faça login como funcionário para acessar o painel administrativo.';
+
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+
+$agora = time();
+$inatividadeMaxima = 1800; // 30 minutos
+$ultimoAcesso = (int)($_SESSION['admin_ultimo_acesso'] ?? 0);
+$idFuncionario = filter_var($_SESSION['funcionario_id'] ?? null, FILTER_VALIDATE_INT);
+
+if (
+    empty($_SESSION['admin_autenticado']) ||
+    !$idFuncionario ||
+    ($ultimoAcesso > 0 && ($agora - $ultimoAcesso) > $inatividadeMaxima)
+) {
+    $_SESSION = [];
+    if (ini_get('session.use_cookies')) {
+        $p = session_get_cookie_params();
+        setcookie(session_name(), '', $agora - 42000, $p['path'], $p['domain'], $p['secure'], $p['httponly']);
+    }
+    session_destroy();
+    session_start();
+    $_SESSION['msg'] = 'Sua sessão expirou. Entre novamente para continuar.';
     header('Location: login_tela1.php');
     exit;
 }
+
+$_SESSION['admin_ultimo_acesso'] = $agora;

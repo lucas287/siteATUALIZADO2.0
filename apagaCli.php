@@ -3,7 +3,7 @@ session_start();
 require_once __DIR__ . '/admin_auth.php';
 
 include_once("conexao.php");
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !admin_csrf_valid()) {
     header('Location: exibirClientes.php');
     exit;
 }

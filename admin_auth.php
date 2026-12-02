@@ -17,7 +17,7 @@ $idFuncionario = filter_var($_SESSION['funcionario_id'] ?? null, FILTER_VALIDATE
 if (
     empty($_SESSION['admin_autenticado']) ||
     !$idFuncionario ||
-    ($ultimoAcesso > 0 && ($agora - $ultimoAcesso) > $inatividadeMaxima)
+    (!$ultimoAcesso || ($agora - $ultimoAcesso) > $inatividadeMaxima)
 ) {
     $_SESSION = [];
     if (ini_get('session.use_cookies')) {

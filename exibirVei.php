@@ -134,6 +134,7 @@ function h($valor) {
           <div class="actions">
             <a class="action-btn edit" href="AtualizaVei.php?id=<?php echo (int)$id; ?>"><i class="fa fa-pencil"></i> Editar</a>
             <form class="delete-form" method="POST" action="delVei.php" onsubmit="return confirm('Tem certeza que deseja excluir este veículo? Esta ação não pode ser desfeita.');">
+              <input type="hidden" name="csrf_token" value="<?php echo h($_SESSION['admin_csrf_token']); ?>">
               <input type="hidden" name="id" value="<?php echo (int)$id; ?>">
               <button class="action-btn delete" type="submit"><i class="fa fa-trash"></i> Excluir</button>
             </form>

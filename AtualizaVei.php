@@ -6,6 +6,7 @@ include_once "conexao.php";
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!admin_csrf_valid()) { http_response_code(403); exit('Solicitação inválida. Atualize a página e tente novamente.'); }
     $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
     $campos = ['nome','preco','placa','km','ano','chassi','cor','tipo','renavam'];
     $dados = [];

@@ -49,7 +49,7 @@ function h($v) { return htmlspecialchars((string)($v ?? ''), ENT_QUOTES, 'UTF-8'
 <?php if(isset($_SESSION['msg'])): ?><div class="notice"><?php echo h($_SESSION['msg']); unset($_SESSION['msg']); ?></div><?php endif; ?>
 <section class="panel">
 <?php if(!empty($veiculo['foto']) && is_file(__DIR__ . '/imagens/' . $id . '/' . basename($veiculo['foto']))): ?><div class="photo"><img src="<?php echo h('imagens/' . $id . '/' . rawurlencode(basename($veiculo['foto']))); ?>" alt="Foto atual"><span>Foto atual do veículo. Para trocar a imagem, utilize a opção de edição de foto.</span></div><?php endif; ?>
-<form method="POST" action="AtualizaVei.php"><input type="hidden" name="id" value="<?php echo (int)$id; ?>"><div class="fields">
+<form method="POST" action="AtualizaVei.php"><input type="hidden" name="csrf_token" value="<?php echo h($_SESSION['admin_csrf_token']); ?>"><input type="hidden" name="id" value="<?php echo (int)$id; ?>"><div class="fields">
 <div class="field full"><label for="nome">Nome do veículo</label><input id="nome" name="nome" required value="<?php echo h($veiculo['nome']); ?>"></div>
 <div class="field"><label for="preco">Preço</label><input id="preco" name="preco" required value="<?php echo h($veiculo['preco']); ?>"></div>
 <div class="field"><label for="placa">Placa</label><input id="placa" name="placa" required value="<?php echo h($veiculo['placa']); ?>"></div>

@@ -3,7 +3,7 @@ session_start();
 require_once __DIR__ . '/admin_auth.php';
 
 include_once("conexao.php");
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: exibirClientes.php'); exit; }
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !admin_csrf_valid()) { header('Location: exibirClientes.php'); exit; }
 $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
 $nome = trim($_POST['nome'] ?? '');
 $cpf = preg_replace('/\D+/', '', $_POST['cpf'] ?? '');

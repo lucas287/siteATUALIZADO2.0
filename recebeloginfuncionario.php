@@ -17,8 +17,8 @@ $stmt = $conn->prepare('SELECT id, email, senha FROM funcionario WHERE email = ?
 if (!$stmt) { error_log($conn->error); $_SESSION['msg'] = '<p style="color:red;">Erro ao entrar. Tente novamente.</p>'; header('Location: loginfuncionario.php'); exit; }
 $stmt->bind_param('s', $email);
 $stmt->execute();
-$result = $stmt->get_result();
-$funcionario = $result ? $result->fetch_assoc() : null;
+$stmt->bind_result($funcionarioId, $funcionarioEmail, $funcionarioSenha);
+$funcionario = $stmt->fetch() ? ['id' => $funcionarioId, 'email' => $funcionarioEmail, 'senha' => $funcionarioSenha] : null;
 $stmt->close();
 $correta = false;
 if ($funcionario) {

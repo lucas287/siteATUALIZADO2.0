@@ -126,9 +126,9 @@ include_once("conexao.php");
 	<label>Email</label>
 	<input type="email" class="text" name="email" placeholder="Seu Email">
 	<label>Senha</label>
-	<input type="password" class="text" name="senha" placeholder="">
+	<input type="password" class="text" name="senha" minlength="8" autocomplete="new-password" required placeholder="Mínimo de 8 caracteres">
 	<label>Repetir senha</label>
-	<input type="password" class="text" name="repetirSenha" placeholder="">
+	<input type="password" class="text" name="repetirSenha" minlength="8" autocomplete="new-password" required placeholder="Repita a senha">
 
 	<input type="submit" class="text"  value="Cadastrar">
 	

@@ -1,5 +1,4 @@
 <?php
-session_start();
 require_once __DIR__ . '/admin_auth.php';
 require_once __DIR__ . '/conexao.php';
 
@@ -18,6 +17,7 @@ $existeAlvo = $alvo->fetch();
 $alvo->close();
 if (!$existeAlvo) { $_SESSION['msg'] = 'Funcionário não encontrado.'; header('Location: exibirFuncionario.php'); exit; }
 if (strtolower(trim((string)$emailAlvo)) === ADMIN_MASTER_EMAIL && !admin_is_master()) { http_response_code(403); exit('Somente a Conta Mestre pode editar seus próprios dados.'); }
+if (strtolower(trim($email)) === ADMIN_MASTER_EMAIL && !admin_is_master()) { http_response_code(403); exit('Somente a Conta Mestre pode atribuir o e-mail mestre.'); }
 if ($senha !== '') { admin_require_master(); }
 
 if (!$id || $nome === '' || !preg_match('/^\\d{11}$/', $cpf) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {

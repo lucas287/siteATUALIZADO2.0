@@ -51,8 +51,8 @@ if (!$verifica) {
 }
 $verifica->bind_param('i', $idFuncionario);
 $verifica->execute();
-$verifica->store_result();
-$contaAtiva = ($verifica->num_rows > 0);
+$verifica->bind_result($idVerificado, $emailVerificado);
+$contaAtiva = $verifica->fetch();
 $verifica->close();
 if (!$contaAtiva) {
     $_SESSION = [];

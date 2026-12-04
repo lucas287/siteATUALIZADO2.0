@@ -43,7 +43,7 @@ $_SESSION['admin_ultimo_acesso'] = $agora;
 
 // Revoga imediatamente sessões de funcionários removidos do banco.
 require_once __DIR__ . '/conexao.php';
-$verifica = $conn->prepare('SELECT id FROM funcionario WHERE id = ? LIMIT 1');
+$verifica = $conn->prepare('SELECT id, email FROM funcionario WHERE id = ? LIMIT 1');
 if (!$verifica) {
     error_log('Não foi possível validar a conta administrativa: ' . $conn->error);
     http_response_code(503);
@@ -59,6 +59,24 @@ if (!$contaAtiva) {
     session_destroy();
     header('Location: login_tela1.php');
     exit;
+}
+
+// A conta mestre é identificada pelo e-mail confirmado no banco a cada requisição.
+define('ADMIN_MASTER_EMAIL', 'lucasteste@gmail.com');
+$_SESSION['funcionario_email'] = (string)$emailVerificado;
+$_SESSION['admin_is_master'] = (strtolower(trim((string)$emailVerificado)) === ADMIN_MASTER_EMAIL);
+if (!function_exists('admin_is_master')) {
+    function admin_is_master(): bool {
+        return !empty($_SESSION['admin_is_master']);
+    }
+}
+if (!function_exists('admin_require_master')) {
+    function admin_require_master(): void {
+        if (!admin_is_master()) {
+            http_response_code(403);
+            exit('Ação permitida somente à Conta Mestre.');
+        }
+    }
 }
 
 if (empty($_SESSION['admin_csrf_token'])) {

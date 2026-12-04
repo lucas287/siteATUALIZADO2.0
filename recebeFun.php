@@ -14,6 +14,7 @@ $erros = [];
 if ($nome === '') $erros[] = 'O nome é obrigatório.';
 if (!preg_match('/^\d{11}$/', $cpf)) $erros[] = 'CPF inválido. Deve conter 11 dígitos.';
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erros[] = 'Informe um e-mail válido.';
+if (strtolower($email) === ADMIN_MASTER_EMAIL && !admin_is_master()) { http_response_code(403); exit('Somente a Conta Mestre pode cadastrar esse e-mail.'); }
 if (strlen($senha) < 8) $erros[] = 'A senha deve ter pelo menos 8 caracteres.';
 if ($senha !== $repetirSenha) $erros[] = 'As senhas não coincidem.';
 if ($erros) {

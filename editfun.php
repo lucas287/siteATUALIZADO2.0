@@ -7,6 +7,7 @@ $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if (!$id) { $_SESSION['msg'] = 'Funcionário inválido.'; header('Location: exibirFuncionario.php'); exit; }
 $stmt = $conn->prepare("SELECT id, nome, cpf, email FROM funcionario WHERE id = ?");
 $stmt->bind_param("i", $id); $stmt->execute(); $func = $stmt->get_result()->fetch_assoc();
+if ($func && strtolower(trim((string)$func["email"])) === ADMIN_MASTER_EMAIL && !admin_is_master()) { http_response_code(403); exit("Somente a Conta Mestre pode editar seus próprios dados."); }
 if (!$func) { $_SESSION['msg'] = 'Funcionário não encontrado.'; header('Location: exibirFuncionario.php'); exit; }
 function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 ?>
@@ -19,5 +20,5 @@ function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 <label class="field"><span>Nome completo</span><input name="nome" type="text" required maxlength="150" value="<?php echo e($func['nome']); ?>"></label>
 <label class="field"><span>CPF</span><input name="cpf" type="text" required maxlength="20" value="<?php echo e($func['cpf']); ?>"></label>
 <label class="field"><span>E-mail</span><input name="email" type="email" required maxlength="150" value="<?php echo e($func['email']); ?>"></label>
-<label class="field"><span>Nova senha (opcional)</span><input name="senha" type="password" minlength="8" autocomplete="new-password" placeholder="Deixe em branco para manter a atual"><div class="hint">Por segurança, a senha atual não é exibida.</div></label>
+<?php if (admin_is_master()): ?><label class="field"><span>Nova senha (opcional)</span><input name="senha" type="password" minlength="8" autocomplete="new-password" placeholder="Deixe em branco para manter a atual"><div class="hint">Somente a Conta Mestre pode alterar senhas. A senha atual nunca é exibida.</div></label><?php else: ?><p class="hint">A alteração de senhas é exclusiva da Conta Mestre.</p><?php endif; ?>
 <div class="buttons"><button class="btn save" type="submit">Salvar alterações</button><a class="btn back" href="exibirFuncionario.php">Cancelar</a></div></form></main></body></html>

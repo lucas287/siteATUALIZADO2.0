@@ -10,6 +10,16 @@ $cpf = preg_replace('/\\D+/', '', (string)($_POST['cpf'] ?? ''));
 $email = trim((string)($_POST['email'] ?? ''));
 $senha = (string)($_POST['senha'] ?? '');
 
+$alvo = $conn->prepare('SELECT email FROM funcionario WHERE id = ? LIMIT 1');
+$alvo->bind_param('i', $id);
+$alvo->execute();
+$alvo->bind_result($emailAlvo);
+$existeAlvo = $alvo->fetch();
+$alvo->close();
+if (!$existeAlvo) { $_SESSION['msg'] = 'Funcionário não encontrado.'; header('Location: exibirFuncionario.php'); exit; }
+if (strtolower(trim((string)$emailAlvo)) === ADMIN_MASTER_EMAIL && !admin_is_master()) { http_response_code(403); exit('Somente a Conta Mestre pode editar seus próprios dados.'); }
+if ($senha !== '') { admin_require_master(); }
+
 if (!$id || $nome === '' || !preg_match('/^\\d{11}$/', $cpf) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $_SESSION['msg'] = 'Confira os dados informados e tente novamente.';
     header('Location: exibirFuncionario.php'); exit;

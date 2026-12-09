@@ -1,5 +1,4 @@
 <?php
-session_start();
 require_once __DIR__ . '/admin_auth.php';
 require_once __DIR__ . '/conexao.php';
 
